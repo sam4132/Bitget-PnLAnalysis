@@ -1,0 +1,45 @@
+<Window x:Class="WpfApp1.AccountProfilesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Bitget 帳號管理" Height="700" Width="760" MinHeight="600" MinWidth="650"
+        WindowStartupLocation="CenterOwner" Background="#F4F6FA" FontFamily="Segoe UI">
+    <Grid Margin="20">
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.2*"/></Grid.ColumnDefinitions>
+            <DockPanel Margin="0,0,12,0">
+                <TextBlock Text="帳號清單" FontSize="18" FontWeight="SemiBold" DockPanel.Dock="Top" Margin="0,0,0,10"/>
+                <DataGrid x:Name="AccountsGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                          SelectionChanged="AccountsGrid_SelectionChanged" HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="名稱" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="類型" Binding="{Binding AccountApi}" Width="80"/>
+                        <DataGridTextColumn Header="Key 尾碼" Binding="{Binding KeyHint}" Width="90"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="帳號資料" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <TextBlock Text="帳號名稱"/><TextBox x:Name="NameBox" Margin="0,4,0,10" Padding="7"/>
+                    <TextBlock Text="API 類型"/><ComboBox x:Name="ApiBox" SelectedIndex="0" Margin="0,4,0,10" Padding="5"><ComboBoxItem Content="Classic"/><ComboBoxItem Content="UTA"/></ComboBox>
+                    <TextBlock Text="API Key"/><TextBox x:Name="KeyBox" Margin="0,4,0,10" Padding="7"/>
+                    <TextBlock Text="API Secret"/><PasswordBox x:Name="SecretBox" Margin="0,4,0,10" Padding="7"/>
+                    <TextBlock Text="Passphrase"/><PasswordBox x:Name="PassphraseBox" Margin="0,4,0,14" Padding="7"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="新增帳號" Padding="12,7" Margin="0,0,8,0" Click="AddButton_Click"/>
+                        <Button Content="更新選取帳號" Padding="12,7" Margin="0,0,8,0" Click="UpdateButton_Click"/>
+                        <Button Content="移除" Padding="12,7" Click="RemoveButton_Click"/>
+                    </StackPanel>
+                    <TextBlock Text="請為每個帳號建立唯讀 API Key。完成後回設定頁按「加密儲存」。同步會依序讀取所有已設定帳號並合併損益。" TextWrapping="Wrap" Foreground="#758197" Margin="0,18,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+        <DockPanel Grid.Row="1" Margin="0,14,0,0">
+            <TextBlock x:Name="StatusText" VerticalAlignment="Center" Foreground="#758197"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                <Button Content="完成" IsDefault="True" Padding="18,8" Click="DoneButton_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

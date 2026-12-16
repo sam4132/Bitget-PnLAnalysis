@@ -1,0 +1,57 @@
+<UserControl x:Class="WpfApp1.TradesView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Background="#F4F6FA" FontFamily="Segoe UI">
+    <Grid Margin="24">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,18">
+            <StackPanel>
+                <TextBlock Text="交易紀錄" FontSize="24" FontWeight="Bold" Foreground="#172033"/>
+                <TextBlock Text="已匯入的已平倉倉位。點擊欄位標題可排序；缺失的槓桿、保證金或成本會留白。" Foreground="#758197" Margin="0,5,0,0"/>
+            </StackPanel>
+            <Button x:Name="ReloadButton" Content="重新載入" DockPanel.Dock="Right" Padding="14,8" Click="ReloadButton_Click"/>
+        </DockPanel>
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+            <DockPanel LastChildFill="False">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <TextBlock Text="開始日期" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <DatePicker x:Name="FromDatePicker" Width="140" Margin="0,0,16,0"/>
+                    <TextBlock Text="結束日期" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <DatePicker x:Name="ToDatePicker" Width="140" Margin="0,0,16,0"/>
+                    <TextBlock Text="幣種" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBox x:Name="SymbolFilterBox" Width="130" Padding="6" Margin="0,0,16,0"/>
+                    <TextBlock Text="方向" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <ComboBox x:Name="SideFilterBox" Width="110" SelectedIndex="0" Margin="0,0,16,0">
+                        <ComboBoxItem Content="全部" Tag=""/><ComboBoxItem Content="Long" Tag="long"/><ComboBoxItem Content="Short" Tag="short"/>
+                    </ComboBox>
+                    <Button Content="套用篩選" Padding="14,7" Background="#2457D6" Foreground="White" BorderThickness="0" Click="ApplyFilterButton_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <DataGrid x:Name="TradesGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True"
+                  CanUserSortColumns="True" CanUserAddRows="False" SelectionMode="Single"
+                  Background="White" BorderBrush="#D9DFE8" HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal" RowBackground="White" AlternatingRowBackground="#F8FAFD"
+                  EnableRowVirtualization="True" VirtualizingPanel.VirtualizationMode="Recycling">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="幣種" Binding="{Binding Symbol}" SortMemberPath="Symbol" Width="95"/>
+                <DataGridTextColumn Header="方向" Binding="{Binding Side}" SortMemberPath="Side" Width="70"/>
+                <DataGridTextColumn Header="開倉時間" Binding="{Binding OpenedAt, StringFormat={}{0:yyyy-MM-dd HH:mm}}" SortMemberPath="OpenedAt" Width="140"/>
+                <DataGridTextColumn Header="平倉時間" Binding="{Binding ClosedAt, StringFormat={}{0:yyyy-MM-dd HH:mm}}" SortMemberPath="ClosedAt" Width="140"/>
+                <DataGridTextColumn Header="開倉均價" Binding="{Binding AverageOpenPrice, StringFormat={}{0:N4}}" SortMemberPath="AverageOpenPrice" Width="100"/>
+                <DataGridTextColumn Header="平倉均價" Binding="{Binding AverageClosePrice, StringFormat={}{0:N4}}" SortMemberPath="AverageClosePrice" Width="100"/>
+                <DataGridTextColumn Header="開倉數量" Binding="{Binding OpenQuantity, StringFormat={}{0:N6}}" SortMemberPath="OpenQuantity" Width="100"/>
+                <DataGridTextColumn Header="槓桿" Binding="{Binding Leverage, StringFormat={}{0:N2}x}" SortMemberPath="Leverage" Width="70"/>
+                <DataGridTextColumn Header="保證金模式" Binding="{Binding MarginMode}" SortMemberPath="MarginMode" Width="95"/>
+                <DataGridTextColumn Header="毛利潤" Binding="{Binding GrossPnl, StringFormat={}{0:N2}}" SortMemberPath="GrossPnl" Width="100"/>
+                <DataGridTextColumn Header="手續費" Binding="{Binding TradingFee, StringFormat={}{0:N2}}" SortMemberPath="TradingFee" Width="90"/>
+                <DataGridTextColumn Header="淨損益" Binding="{Binding NetPnl, StringFormat={}{0:N2}}" SortMemberPath="NetPnl" Width="100"/>
+                <DataGridTextColumn Header="ROI %" Binding="{Binding RoiPercent, StringFormat={}{0:N2}}" SortMemberPath="RoiPercent" Width="90"/>
+                <DataGridTextColumn Header="持倉時間" Binding="{Binding HoldingDuration}" SortMemberPath="HoldingDuration" Width="110"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <DockPanel Grid.Row="3" Margin="0,12,0,0">
+            <TextBox x:Name="StatusText" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Foreground="#758197"/>
+        </DockPanel>
+    </Grid>
+</UserControl>
