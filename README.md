@@ -2,6 +2,10 @@
 
 以 C#、.NET 8 與 WPF 開發的個人加密貨幣合約交易分析桌面程式。透過唯讀 Bitget API 同步多個帳戶的歷史倉位、成交、合約帳戶資金費帳單與市場資金費率，儲存至 SQL Server 或 PostgreSQL，並以圖表與統計頁面檢視合併績效。
 
+## 畫面預覽
+
+![Bitget 合約交易分析系統介面截圖](Snipaste_2026-12-17_08-40-30.png)
+
 ## 功能
 
 - **多帳戶同步**：可設定主帳號與子帳號等多組 Bitget API 憑證；同步時逐一讀取並合併資料。倉位、成交及資金費帳單會加上帳號識別前綴，避免不同帳戶的交易 ID 撞號。
@@ -24,6 +28,18 @@
 | 資料庫 | SQL Server、PostgreSQL／Neon |
 | 資料存取 | Microsoft.Data.SqlClient、Npgsql |
 | 憑證保護 | Windows DPAPI（CurrentUser） |
+
+## 專案結構
+
+```text
+WpfApp1/
+├─ Views/       # WPF 視窗與頁面（XAML、code-behind）
+├─ Models/      # 資料模型與設定
+├─ Services/    # Bitget API、資料存取與分析服務
+├─ Database/    # SQL Server 與 PostgreSQL Schema
+├─ App.xaml     # WPF 應用程式入口與全域資源
+└─ WpfApp1.csproj
+```
 
 ## 執行需求
 
